@@ -644,8 +644,11 @@
     }));
     let spacesData = DEFAULT_SPACES.map(item => ({ ...item }));
 
-    const DEFAULT_TAGS = [];
-    let tagsData = [];
+    const DEFAULT_TAGS = Array.from(document.querySelectorAll("#tags-container .tag-chip")).map(el => ({
+      text: (el.querySelector(".tag-text") ? el.querySelector(".tag-text").textContent : el.textContent).trim(),
+      color: el.dataset.tagColor || "secondary"
+    }));
+    let tagsData = DEFAULT_TAGS.map(t => ({ ...t }));
     let activeColorTagIdx = null;
 
     const TAG_COLOR_PRESETS = [
